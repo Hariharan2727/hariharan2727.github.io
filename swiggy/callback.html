@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Back to OneApp</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 26rem; margin: 20vh auto 0; padding: 0 1.5rem; }
+  h1 { font-size: 1.5rem; }
+  a { display: block; padding: .9rem; border-radius: .75rem; background: #1f4fa3; color: #fff; text-align: center; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Back to OneApp</h1>
+<p id="note">This page opens OneApp after you sign in to Swiggy. There is nothing to do here.</p>
+<p><a id="open" hidden>Open OneApp</a></p>
+<script>
+  // Android normally opens OneApp before this page is shown. The button is for browsers that show the page first.
+  const from = new URLSearchParams(location.search);
+  if (from.get("state")) {
+    const pass = new URLSearchParams();
+    for (const name of ["code", "state", "error"]) if (from.get(name)) pass.set(name, from.get(name));
+    const open = document.getElementById("open");
+    open.href = "intent://" + location.host + location.pathname + "?" + pass + "#Intent;scheme=https;package=com.oneapp;end";
+    open.hidden = false;
+    document.getElementById("note").textContent = "Tap the button to go back to OneApp and finish.";
+    history.replaceState(null, "", location.pathname); // Takes the one-time code out of the address bar and history.
+  }
+</script>
+</body>
+</html>
